@@ -1,0 +1,142 @@
+div.fv-seminar-entry-article--account-configuration-content {
+    ul.content--list {
+        list-style-position: inside;
+        margin-left: 10px;
+    }
+}
+
+div.fv-seminar-entry-article--account-download {
+    text-align: center;
+    padding: 15px;
+}
+
+div.fv-seminar--modal {
+    background-image: url(../../img/ajax-loader.gif);
+    background-repeat: no-repeat;
+    background-position: center;
+    div.content {
+        div.fv-seminar--modal-inner {
+            height: 100%;
+            background: white;
+            padding: 22px 30px 22px 32px;
+            overflow: auto;
+            p.fv-seminar--modal-note {
+                margin-bottom: 12px;
+            }
+            .fv-seminar--modal-list {
+                margin: 8px 10px 10px 0;
+                border-radius: 5px;
+                padding: 1px;
+                border: 1px solid lightgrey;
+            }
+
+            .fv-seminar--downloads-list {
+                font-size:85%;
+                width:95%;
+                td.fv-seminar--downloads-list-icon {
+                    width: 5%;
+                }
+                td.fv-seminar--downloads-list-filesize {
+                    width: 15%;
+                }
+            }
+            .fv-seminar--details-list {
+                div.column--price, div.column--total {
+                    width: 15%;
+                }
+                div.fv-seminar--article-not-available {
+                    color: #e74c3c;
+                    font-size: small;
+                }
+                div.order--repeat {
+                    padding-top: 10px;
+                    padding-bottom: 10px;
+                }
+                div.orders--table-header {
+                    div.column--name {
+                        padding-left: 0;
+                    }
+                }
+            }
+            .fv-seminar--details-list.fv-seminar--list-with-packed {
+                div.column--price, div.column--total {
+                    width: 14%;
+                }
+                div.column--name {
+                    width: 42%;
+                    span.fv-seminar--summary-artnr {
+                        display: block;
+                    }
+                }
+            }
+            .fv-seminar--summary-list {
+                div.order--price {
+                    text-align: center !important;
+                }
+                div.orders--table-header {
+                    div.column--name {
+                        padding-left: 0;
+                    }
+                }
+                div.column--name {
+                    width: 65%;
+                    min-width: 50%;
+                }
+            }
+            .fv-seminar--summary-list.fv-seminar--list-with-packed {
+                div.column--name {
+                    width: 58%;
+                }
+            }
+            .fv-seminar--delivery-document-list {
+                margin-bottom: 25px;
+                div.order--price {
+                    text-align: center !important;
+                }
+                div.orders--table-header {
+                    div.column--name {
+                        padding-left: 0;
+                    }
+                }
+                div.column--name {
+                    width: 68%;
+                }
+            }
+            .fv-seminar--order-edit {
+                div.column--actions {
+                    width: 9%;
+                    text-align: center;
+                }
+            }
+        }
+    }
+}
+
+@media screen and(max-width: @tabletViewportWidth) {
+    div.fv-seminar--modal {
+        div.content {
+            div.fv-seminar--modal-inner {
+                padding: 20px;
+                .fv-seminar--summary-list, .fv-seminar--details-list, .fv-seminar--delivery-document-list {
+                    div.orders--table-header {
+                        display: none;
+                    }
+                    div.column--name {
+                        width: 50% !important;
+                        span.fv-seminar--summary-artnr {
+                            display: block;
+                        }
+                    }
+                }
+                .fv-seminar--details-list {
+                    div.column--price, div.column--total {
+                        width: 50%;
+                    }
+                    div.column--total {
+                        float: right;
+                    }
+                }
+            }
+        }
+    }
+}

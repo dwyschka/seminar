@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    <services>
+        <service id="FvSeminar\Components\Logger\LoggerService" public="true">
+            <argument type="service" id="pluginlogger"/>
+        </service>
+
+        <service id="FvSeminar\Components\Utils\FileHelper" public="true"/>
+
+        <service id="FvSeminar\Components\Article\ArticleHelper" public="true">
+            <argument type="service" id="models"/>
+            <argument type="service" id="shopware_attribute.data_loader"/>
+            <argument type="service" id="FvSeminar\Components\Logger\LoggerService"/>
+            <argument type="service" id="shopware_storefront.list_product_service"/>
+            <argument type="service" id="shopware_storefront.price_calculation_service"/>
+        </service>
+
+        <service id="FvSeminar\Components\Register\RegisterSessionProvider" public="true">
+            <argument type="service" id="session"/>
+        </service>
+    </services>
+</container>

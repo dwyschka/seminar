@@ -1,0 +1,1 @@
+{include file="frontend/_includes/fv_seminar_seminar_options.tpl" fvSeminarConfig=$fvSeminarConfig selectedSeminarNr=$selectedSeminarNr}

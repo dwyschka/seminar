@@ -1,0 +1,151 @@
+div.fv-seminar-select-field {
+    max-width: 100%;
+}
+
+[data-fvSeminarBuyButton="true"] {
+    width: 100% !important;
+}
+
+input[type="date"] {
+    .appearance(none);
+    .border-radius();
+    .box-sizing();
+    .unitize(line-height, 19);
+    .unitize(@input-font-size, 16, font-size);
+    .unitize-width(290);
+    .unitize-padding(10, 10, 9, 10);
+    .box-shadow(inset 0 1px 1px @gray-dark);
+    background: @input-bg;
+    border: 1px solid @input-border;
+    border-top-color: darken(@input-border, 5%);
+    color: lighten(@text-color, 15%);
+    text-align: left;
+
+    &:focus {
+        .box-shadow(0 0 0 transparent);
+        outline: none;
+        border-color: @input-focus-border;
+        background: @input-focus-bg;
+        color: @input-focus-color;
+    }
+
+    &.has--error {
+        color: @input-error-color;
+        background: @input-error-bg;
+        border-color: @input-error-border;
+    }
+
+    &.input--field {
+        .unitize(margin-bottom, 10);
+        width: 100%;
+
+        &.input--field-zipcode {
+            width: 30%;
+            float: left;
+        }
+
+        &.input--field-city {
+            width: 68%;
+            float: left;
+        }
+
+        &.input--spacer {
+            margin-right: 2%;
+        }
+    }
+
+    &.is--small {
+        .unitize(height, 34);
+    }
+
+    &.is--medium {
+        .unitize(height, 38);
+    }
+
+    &.is--large {
+        .unitize(height, 42);
+    }
+}
+
+.fv-seminar--modal-actions {
+    width: 100%;
+    .column-action-left {
+        text-align: left;
+        width: 50%;
+    }
+    .column-action-right {
+        text-align: right;
+        width: 50%;
+    }
+}
+
+.fv-seminar--step-image {
+    width: 400px;
+    margin: auto;
+    padding-top: 10px;
+}
+
+#fvSeminarNotBuyableInfo {
+    font-weight: 500;
+    color: #842029;
+    margin-bottom: 15px;
+    margin-top: 5px;
+}
+
+.fv-seminar--seminar-overview {
+    padding-top: 10px;
+
+    .fv-seminar--seminar-overview-headline {
+        font-weight: bold;
+        font-size: 120%;
+    }
+
+    .fv-seminar--seminar-overview-general {
+        margin-top: 10px;
+        .fv-seminar--seminar-overview-general-title {
+            text-decoration: underline;
+            font-weight: 600;
+        }
+        ul {
+            font-size: small;
+			list-style-type: none;
+            li {
+                margin-left: 15px;
+                span {
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+
+    .fv-seminar--seminar-overview-contact {
+        margin-top: 10px;
+        .fv-seminar--seminar-overview-contact-title {
+            text-decoration: underline;
+            font-weight: 600;
+        }
+        ul {
+            font-size: small;
+			list-style-type: none;
+            li {
+                margin-left: 15px;
+                span {
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+}
+.two-line-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 5px;
+    margin: 0;
+}
+
+.two-line-error span {
+    display: block;
+    line-height: 1.2;
+}

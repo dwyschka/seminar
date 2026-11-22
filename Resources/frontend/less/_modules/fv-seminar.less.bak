@@ -1,0 +1,27 @@
+.fv-seminar--user-register {
+    margin-top: 0;
+    padding-top: 0;
+
+    .fv-seminar--user-price-info {
+        margin-top: 15px;
+        margin-left: 20px;
+    }
+
+    .fv-seminar--user-register-info {
+        margin-top: 8px;
+        margin-left: 20px;
+    }
+
+    .fv-seminar--accommodation-info {
+        font-size: small;
+    }
+}
+
+.fv-seminar--user-register-success, .fv-seminar--user-waiting-list-success, .fv-seminar--user-register-error {
+    margin: 25px;
+
+    table.fv-seminar--user-register-success-navi, table.fv-seminar--user-waiting-list-success-navi {
+        margin-top: 50px;
+        width: 100%;
+    }
+}

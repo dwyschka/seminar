@@ -1,0 +1,11 @@
+@media screen and (min-width: @tabletViewportWidth) {
+    .sidebar-left, .sidebar-main {
+        .is--ctl-fvseminaraccount.is--user & {
+            display: block !important;
+
+            & + .content--wrapper {
+                .unitize(margin-left, 260);
+            }
+        }
+    }
+}

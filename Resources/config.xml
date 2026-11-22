@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/5.2/engine/Shopware/Components/Plugin/schema/config.xsd">
+    <elements>
+        <element required="false" type="button" scope="locale">
+            <name>fv_seminar_general_settings</name>
+            <label lang="de">### allgemeine Einstellungen ###</label>
+            <options>
+                <position>0</position>
+            </options>
+        </element>
+
+        <element required="true" type="boolean" scope="shop">
+            <name>fv_seminar_active</name>
+            <label lang="de">Plugin aktiv</label>
+            <value>0</value>
+            <options>
+                <position>5</position>
+            </options>
+        </element>
+
+        <element required="true" type="number" scope="shop">
+            <name>fv_seminar_client_nr</name>
+            <label lang="de">Mandanten-Nr.</label>
+            <value>1</value>
+            <options>
+                <position>10</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="shop">
+            <name>fv_seminar_seminar_download_path</name>
+            <label lang="de">Pfad zum Download-Ordner "TerminID" (ab Shop-Root z.B. files/download/TerminID/)</label>
+            <value>files/download/TerminID/</value>
+            <options>
+                <position>15</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="shop">
+            <name>fv_seminar_customer_download_path</name>
+            <label lang="de">Pfad zum Download-Ordner "Kundennummer" (ab Shop-Root z.B. files/download/Kto/)</label>
+            <value>files/download/Kto/</value>
+            <options>
+                <position>20</position>
+            </options>
+        </element>
+
+        <element required="false" type="button" scope="locale">
+            <name>fv_seminar_csv_import_settings</name>
+            <label lang="de">### Einstellungen CSV Import (nur CSV-Dateien werden berücksichtigt) ###</label>
+            <options>
+                <position>100</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_csv_import_path</name>
+            <label lang="de">Pfad zum CSV Import-Ordner</label>
+            <value>files/documents/FvSeminar/</value>
+            <options>
+                <position>110</position>
+            </options>
+        </element>
+
+        <element required="true" type="textarea" scope="locale">
+            <name>fv_seminar_csv_import_language_mapping</name>
+            <label lang="de">Sprachen Mapping</label>
+            <value>{"1":"D","2":"E","85":"S","108":"F","136":"I","187":"P"}</value>
+            <options>
+                <position>111</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_csv_import_language_mapping_fallback</name>
+            <label lang="de">Shopware Locale-ID Fallback</label>
+            <value>1</value>
+            <options>
+                <position>112</position>
+            </options>
+        </element>
+
+        <element required="true" type="number" scope="locale">
+            <name>fv_seminar_csv_import_log_lifetime</name>
+            <label lang="de">Lebenszeit CSV-Import-Logs
+                <![CDATA[<br>(in Tagen)]]></label>
+            <value>30</value>
+            <options>
+                <position>120</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_csv_seminar_file_pattern</name>
+            <label lang="de">CSV Seminar Dateiname</label>
+            <value>FvSeminar.csv</value>
+            <options>
+                <position>130</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_csv_seminar_address_file_pattern</name>
+            <label lang="de">CSV Seminar-Adressen Dateiname</label>
+            <value>FvSeminarAdressen.CSV</value>
+            <options>
+                <position>140</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_csv_seminar_address_assignment_file_pattern</name>
+            <label lang="de">CSV Seminar-Adressen-Unterkunft Dateiname</label>
+            <value>FvSeminarAdressenUnterkunft.CSV</value>
+            <options>
+                <position>150</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_csv_seminar_address_assignment_translation_file_pattern</name>
+            <label lang="de">CSV Seminar-Adressen-Unterkunft-Text Dateiname</label>
+            <value>FvSeminarAdressenUnterkunftText.CSV</value>
+            <options>
+                <position>160</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_csv_seminar_contact_file_pattern</name>
+            <label lang="de">CSV Seminar-ASP Dateiname</label>
+            <value>FvSeminarASP.CSV</value>
+            <options>
+                <position>170</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_csv_seminar_contact_assignment_file_pattern</name>
+            <label lang="de">CSV Seminar-ASP-Zurdnung Dateiname</label>
+            <value>FvSeminarASPZurdnung.CSV</value>
+            <options>
+                <position>180</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_csv_seminar_translation_file_pattern</name>
+            <label lang="de">CSV Seminar-Beschreibung Dateiname</label>
+            <value>FvSeminarBeschreibung.csv</value>
+            <options>
+                <position>190</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_csv_seminar_stock_file_pattern</name>
+            <label lang="de">CSV Seminar-Lagerbestand Dateiname</label>
+            <value>FvSeminarLagerbestand.CSV</value>
+            <options>
+                <position>200</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_csv_seminar_catering_file_pattern</name>
+            <label lang="de">CSV Seminar-Verpflegung Dateiname</label>
+            <value>FvSeminarVerpflegung.CSV</value>
+            <options>
+                <position>210</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_csv_seminar_catering_translation_file_pattern</name>
+            <label lang="de">CSV Seminar-Verpflegung-Text Dateiname</label>
+            <value>FvSeminarVerpflegungText.CSV</value>
+            <options>
+                <position>220</position>
+            </options>
+        </element>
+
+        <element required="true" type="text" scope="locale">
+            <name>fv_seminar_php_cli_path</name>
+            <label lang="de">CLI-PHP Binaries</label>
+            <value>/opt/php-7.2.14/bin/php</value>
+            <options>
+                <position>230</position>
+            </options>
+        </element>
+
+        <element required="true" type="boolean" scope="locale">
+            <name>fv_seminar_csv_import_delete_files</name>
+            <label lang="de">Import-Dateien nach dem Import löschen</label>
+            <value>0</value>
+            <options>
+                <position>240</position>
+            </options>
+        </element>
+
+    </elements>
+</config>

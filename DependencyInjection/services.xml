@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    <services>
+        <service id="FvSeminar\Util\PluginDataService" public="true">
+            <argument type="service" id="Shopware\Components\Plugin\Configuration\CachedReader"/>
+        </service>
+
+        <service id="FvSeminar\Services\Seminar\SeminarService" public="true">
+            <argument type="service" id="models"/>
+        </service>
+
+        <service id="FvSeminar\Services\Seminar\SeminarPriceService" public="true">
+            <argument type="service" id="FvSeminar\Services\Seminar\SeminarService"/>
+            <argument type="service" id="FvSeminar\Services\Seminar\SeminarConfigFinder"/>
+            <argument type="service" id="shopware_storefront.context_service"/>
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+        </service>
+
+        <service id="FvSeminar\Services\Seminar\SeminarConfigFinder" public="true">
+            <argument type="service" id="FvSeminar\Services\Seminar\SeminarService"/>
+            <argument type="service" id="FvSeminar\Components\Article\ArticleHelper"/>
+            <argument type="service" id="shopware_storefront.context_service"/>
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+        </service>
+
+        <service id="FvSeminar\Services\Seminar\SeminarCartService" public="true">
+            <argument type="service" id="FvSeminar\Components\Logger\LoggerService"/>
+            <argument type="service" id="shopware_attribute.data_persister"/>
+            <argument type="service" id="shopware_attribute.data_loader"/>
+            <argument type="service" id="models"/>
+            <argument type="service" id="db"/>
+            <argument type="service" id="session"/>
+            <argument type="service" id="FvSeminar\Services\Seminar\SeminarPriceService"/>
+            <argument type="service" id="FvSeminar\Components\Register\RegisterSessionProvider"/>
+            <argument type="service" id="front" />
+            <argument type="service" id="dbal_connection" />
+            <argument type="service" id="FvSeminar\Components\Article\ArticleHelper" />
+            <argument type="service" id="FvSeminar\Services\Seminar\SeminarService" />
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+            <argument type="service" id="templatemail"/>
+        </service>
+
+        <service id="FvSeminar\Services\Account\AccountService" public="true">
+            <argument type="service" id="db"/>
+            <argument type="service" id="session"/>
+            <argument type="service" id="shopware_storefront.context_service"/>
+            <argument type="service" id="shopware_storefront.list_product_service"/>
+            <argument type="service" id="legacy_struct_converter" />
+            <argument type="service" id="FvSeminar\Services\Seminar\SeminarCartService" />
+        </service>
+
+        <service id="FvSeminar\Services\WaitingList\WaitingListService" public="true">
+            <argument type="service" id="models"/>
+        </service>
+    </services>
+</container>

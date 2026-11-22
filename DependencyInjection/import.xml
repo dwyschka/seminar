@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    <services>
+        <service id="FvSeminar\Components\Logger\CsvImportLogger" public="true">
+            <argument type="service" id="file_system"/>
+            <argument type="expression">service('FvSeminar\\Util\\PluginDataService').getImportLogLifetime()</argument>
+            <argument>%kernel.logs_dir%</argument>
+        </service>
+
+        <service id="FvSeminar\Components\Persister\EntityPersister">
+            <argument type="service" id="models" />
+            <argument type="service" id="FvSeminar\Components\Logger\CsvImportLogger" />
+        </service>
+
+        <service id="FvSeminar\Services\ImportMapper\SeminarMapper" />
+        <service id="FvSeminar\Services\DataImport\SeminarImportService" public="true">
+            <argument type="service" id="models" />
+            <argument type="service" id="db" />
+            <argument type="service" id="FvSeminar\Components\Logger\CsvImportLogger" />
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+            <argument type="service" id="FvSeminar\Components\Utils\FileHelper" />
+            <argument type="service" id="FvSeminar\Services\ImportMapper\SeminarMapper" />
+            <argument type="service" id="FvSeminar\Components\Persister\EntityPersister" />
+        </service>
+
+        <service id="FvSeminar\Services\ImportMapper\AddressMapper">
+            <argument type="service" id="models" />
+        </service>
+        <service id="FvSeminar\Services\DataImport\AddressImportService" public="true">
+            <argument type="service" id="models" />
+            <argument type="service" id="db" />
+            <argument type="service" id="FvSeminar\Components\Logger\CsvImportLogger" />
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+            <argument type="service" id="FvSeminar\Components\Utils\FileHelper" />
+            <argument type="service" id="FvSeminar\Services\ImportMapper\AddressMapper" />
+            <argument type="service" id="FvSeminar\Components\Persister\EntityPersister" />
+        </service>
+
+        <service id="FvSeminar\Services\ImportMapper\ContactMapper" />
+        <service id="FvSeminar\Services\DataImport\ContactImportService" public="true">
+            <argument type="service" id="models" />
+            <argument type="service" id="db" />
+            <argument type="service" id="FvSeminar\Components\Logger\CsvImportLogger" />
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+            <argument type="service" id="FvSeminar\Components\Utils\FileHelper" />
+            <argument type="service" id="FvSeminar\Services\ImportMapper\ContactMapper" />
+            <argument type="service" id="FvSeminar\Components\Persister\EntityPersister" />
+        </service>
+
+        <service id="FvSeminar\Services\ImportMapper\SeminarTranslationMapper" />
+        <service id="FvSeminar\Services\DataImport\SeminarTranslationImportService" public="true">
+            <argument type="service" id="models" />
+            <argument type="service" id="db" />
+            <argument type="service" id="FvSeminar\Components\Logger\CsvImportLogger" />
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+            <argument type="service" id="FvSeminar\Components\Utils\FileHelper" />
+            <argument type="service" id="FvSeminar\Services\ImportMapper\SeminarTranslationMapper" />
+            <argument type="service" id="FvSeminar\Components\Persister\EntityPersister" />
+        </service>
+
+        <service id="FvSeminar\Services\ImportMapper\SeminarAddressMapper" />
+        <service id="FvSeminar\Services\DataImport\SeminarAddressImportService" public="true">
+            <argument type="service" id="models" />
+            <argument type="service" id="db" />
+            <argument type="service" id="FvSeminar\Components\Logger\CsvImportLogger" />
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+            <argument type="service" id="FvSeminar\Components\Utils\FileHelper" />
+            <argument type="service" id="FvSeminar\Services\ImportMapper\SeminarAddressMapper" />
+            <argument type="service" id="FvSeminar\Components\Persister\EntityPersister" />
+        </service>
+
+        <service id="FvSeminar\Services\ImportMapper\SeminarAddressTranslationMapper" />
+        <service id="FvSeminar\Services\DataImport\SeminarAddressTranslationImportService" public="true">
+            <argument type="service" id="models" />
+            <argument type="service" id="db" />
+            <argument type="service" id="FvSeminar\Components\Logger\CsvImportLogger" />
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+            <argument type="service" id="FvSeminar\Components\Utils\FileHelper" />
+            <argument type="service" id="FvSeminar\Services\ImportMapper\SeminarAddressTranslationMapper" />
+            <argument type="service" id="FvSeminar\Components\Persister\EntityPersister" />
+        </service>
+
+        <service id="FvSeminar\Services\ImportMapper\CateringMapper" />
+        <service id="FvSeminar\Services\DataImport\CateringImportService" public="true">
+            <argument type="service" id="models" />
+            <argument type="service" id="db" />
+            <argument type="service" id="FvSeminar\Components\Logger\CsvImportLogger" />
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+            <argument type="service" id="FvSeminar\Components\Utils\FileHelper" />
+            <argument type="service" id="FvSeminar\Services\ImportMapper\CateringMapper" />
+            <argument type="service" id="FvSeminar\Components\Persister\EntityPersister" />
+        </service>
+
+        <service id="FvSeminar\Services\ImportMapper\CateringTranslationMapper" />
+        <service id="FvSeminar\Services\DataImport\CateringTranslationImportService" public="true">
+            <argument type="service" id="models" />
+            <argument type="service" id="db" />
+            <argument type="service" id="FvSeminar\Components\Logger\CsvImportLogger" />
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+            <argument type="service" id="FvSeminar\Components\Utils\FileHelper" />
+            <argument type="service" id="FvSeminar\Services\ImportMapper\CateringTranslationMapper" />
+            <argument type="service" id="FvSeminar\Components\Persister\EntityPersister" />
+        </service>
+
+        <service id="FvSeminar\Services\ImportMapper\SeminarContactMapper" />
+        <service id="FvSeminar\Services\DataImport\SeminarContactImportService" public="true">
+            <argument type="service" id="models" />
+            <argument type="service" id="db" />
+            <argument type="service" id="FvSeminar\Components\Logger\CsvImportLogger" />
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+            <argument type="service" id="FvSeminar\Components\Utils\FileHelper" />
+            <argument type="service" id="FvSeminar\Services\ImportMapper\SeminarContactMapper" />
+            <argument type="service" id="FvSeminar\Components\Persister\EntityPersister" />
+        </service>
+
+        <service id="FvSeminar\Services\ImportMapper\StockMapper" />
+        <service id="FvSeminar\Services\DataImport\StockImportService" public="true">
+            <argument type="service" id="models" />
+            <argument type="service" id="db" />
+            <argument type="service" id="FvSeminar\Components\Logger\CsvImportLogger" />
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+            <argument type="service" id="FvSeminar\Components\Utils\FileHelper" />
+            <argument type="service" id="FvSeminar\Services\ImportMapper\StockMapper" />
+            <argument type="service" id="FvSeminar\Components\Persister\EntityPersister" />
+        </service>
+
+        <service id="FvSeminar\Commands\ImportCommand">
+            <tag name="console.command"/>
+        </service>
+
+        <service id="FvSeminar\Commands\StockImportCommand">
+            <tag name="console.command"/>
+        </service>
+
+        <service id="FvSeminar\Commands\UpdateDateCommand">
+            <tag name="console.command"/>
+        </service>
+
+    </services>
+</container>
