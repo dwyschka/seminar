@@ -7,6 +7,7 @@ namespace FvSeminar\Models\WaitingList;
 use FvSeminar\Models\Seminar\Seminar;
 use Shopware\Components\Model\ModelEntity;
 use Doctrine\ORM\Mapping as ORM;
+use DateTime;
 use DateTimeInterface;
 
 /**
@@ -74,9 +75,26 @@ class WaitingList extends ModelEntity
     private ?string $seminarDescription;
 
     /**
+     * JSON-Snapshot der Veranstaltung zum Zeitpunkt der Wartelisten-Anmeldung (nur Monitoring).
+     *
+     * @ORM\Column(name="snapshot", type="json_array", nullable=true)
+     */
+    private ?array $snapshot = null;
+
+    /**
      * @ORM\Column(name="contacted", type="boolean")
      */
     private bool $contacted = false;
+
+    /**
+     * @ORM\Column(name="created_at", type="datetime", nullable=true)
+     */
+    private ?DateTimeInterface $createdAt = null;
+
+    public function __construct()
+    {
+        $this->createdAt = new DateTime();
+    }
 
     public function getId(): int
     {
@@ -210,6 +228,17 @@ class WaitingList extends ModelEntity
         return $this;
     }
 
+    public function getSnapshot(): ?array
+    {
+        return $this->snapshot;
+    }
+
+    public function setSnapshot(?array $snapshot): self
+    {
+        $this->snapshot = $snapshot;
+        return $this;
+    }
+
     public function isContacted(): bool
     {
         return $this->contacted;
@@ -218,6 +247,17 @@ class WaitingList extends ModelEntity
     public function setContacted(bool $contacted): self
     {
         $this->contacted = $contacted;
+        return $this;
+    }
+
+    public function getCreatedAt(): ?DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(?DateTimeInterface $createdAt): self
+    {
+        $this->createdAt = $createdAt;
         return $this;
     }
 }

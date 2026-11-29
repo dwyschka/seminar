@@ -14,7 +14,7 @@ Ext.define('Shopware.apps.FvSeminarWaitingList.view.list.List', {
 
         return {
             editColumn: false,
-            showIdColumn: true,
+            showIdColumn: false,
             addButton: false,
             detailWindow: 'Shopware.apps.FvSeminarWaitingList.view.detail.Window',
             displayProgressOnSingleDelete: false,
@@ -24,70 +24,90 @@ Ext.define('Shopware.apps.FvSeminarWaitingList.view.list.List', {
                     header: 'SeminarID',
                     dataIndex: 'seminarId',
                     align: 'left',
-                    flex: 1,
+                    sortable: false,
                     editor: {
                         disabled: true,
                     }
+                },
+                seminarStartDate: {
+                    header: '{s name="FvSeminarWaitingListListSeminarStartDate"}Seminar{/s}',
+                    dataIndex: 'seminarStartDate',
+                    align: 'left',
+                    sortable: false,
+                    renderer: function (value) {
+                        return value ? Ext.util.Format.date(value, 'd.m.Y') : '';
+                    },
+                    editor: {
+                        disabled: true,
+                    },
+                },
+                seminarDuration: {
+                    header: '{s name="FvSeminarWaitingListListSeminarDuration"}Dauer{/s}',
+                    dataIndex: 'seminarDuration',
+                    align: 'left',
+                    sortable: false,
+                    renderer: function (value) {
+                        return value ? value + ' {s name="FvSeminarWaitingListListSeminarDurationDays"}Tage{/s}' : '';
+                    },
+                    editor: {
+                        disabled: true,
+                    },
+                },
+                articleNumber: {
+                    header: '{s name="FvSeminarWaitingListListArticleNumber"}Artikelnummer{/s}',
+                    dataIndex: 'articleNumber',
+                    align: 'left',
+                    flex: 1,
+                    sortable: false,
+                    editor: {
+                        disabled: true,
+                    },
                 },
                 seminarName: {
-                    header: 'Seminar Name',
+                    header: '{s name="FvSeminarWaitingListListSeminarName"}Seminar Name{/s}',
                     dataIndex: 'seminarName',
                     align: 'left',
+                    flex: 2,
+                    sortable: false,
+                    editor: {
+                        disabled: true,
+                    },
+                },
+                seminarVariant: {
+                    header: '{s name="FvSeminarWaitingListListSeminarVariant"}Variante{/s}',
+                    dataIndex: 'seminarVariant',
+                    align: 'left',
                     flex: 1,
+                    sortable: false,
                     editor: {
                         disabled: true,
                     },
                 },
-                shopId: {
-                    header: '{s name="FvSeminarWaitingListListShop"}Shop{/s}',
-                    dataIndex: null,
+                customerName: {
+                    header: '{s name="FvSeminarWaitingListListName"}Name{/s}',
+                    dataIndex: 'customerName',
                     align: 'left',
+                    flex: 2,
+                    sortable: false,
                     renderer: function (value, meta, record) {
-                        let shopStore = me.subApp.shopStore.getById(record.data.shopId);
-                        if (shopStore) {
-                            return shopStore.get('name');
-                        } else {
-                            return record.data.shopId;
+                        let salutation = '';
+                        if (record.get('salutation') === 'mr') {
+                            salutation = '{s namespace="frontend/salutation" name="mr"}{/s}';
+                        } else if (record.get('salutation') === 'ms') {
+                            salutation = '{s namespace="frontend/salutation" name="ms"}{/s}';
                         }
+
+                        return [salutation, record.get('firstName'), record.get('lastName')]
+                            .filter(function (part) { return !!part; })
+                            .join(' ');
                     },
-                    flex: 1,
-                    editor: {
-                        disabled: true,
-                    }
-                },
-                salutation: {
-                    dataIndex: 'salutation',
-                    align: 'left',
-                    header: '{s name="FvSeminarWaitingListListSalutation"}Anrede{/s}',
                     editor: {
                         disabled: true,
                     },
-                    renderer: function (value, meta, record) {
-                        if (value === 'mr') {
-                            return '{s namespace="frontend/salutation" name="mr"}{/s}';
-                        } else if (value === 'ms') {
-                            return '{s namespace="frontend/salutation" name="ms"}{/s}';
-                        } else {
-                            return '{s namespace="frontend/salutation" name="not_defined"}{/s}';
-                        }
-                    },
-                },
-                firstName : {
-                    align: 'left',
-                    header: '{s name="FvSeminarWaitingListListFirstName"}Vorname{/s}',
-                    editor: {
-                        disabled: false,
-                    }
-                },
-                lastName : {
-                    align: 'left',
-                    header: '{s name="FvSeminarWaitingListListLastName"}Nachname{/s}',
-                    editor: {
-                        disabled: false,
-                    }
                 },
                 email : {
                     align: 'left',
+                    flex: 2,
                     header: '{s name="FvSeminarWaitingListListEmail"}E-Mail{/s}',
                     editor: {
                         disabled: false,
@@ -95,6 +115,7 @@ Ext.define('Shopware.apps.FvSeminarWaitingList.view.list.List', {
                 },
                 phone : {
                     align: 'left',
+                    flex: 1,
                     header: '{s name="FvSeminarWaitingListListPhone"}Telefon{/s}',
                     editor: {
                         disabled: false,
@@ -102,6 +123,7 @@ Ext.define('Shopware.apps.FvSeminarWaitingList.view.list.List', {
                 },
                 birthplace : {
                     align: 'left',
+                    flex: 1,
                     header: '{s name="FvSeminarWaitingListListBirthplace"}Geburtsort{/s}',
                     editor: {
                         disabled: false,
@@ -114,11 +136,14 @@ Ext.define('Shopware.apps.FvSeminarWaitingList.view.list.List', {
                         disabled: true,
                     }
                 },
-                seminarDescription  : {
+                createdAt: {
                     align: 'left',
-                    header: '{s name="FvSeminarWaitingListListSeminarDescription"}Seminar{/s}',
+                    header: '{s name="FvSeminarWaitingListListCreatedAt"}Erstellt am{/s}',
+                    renderer: function (value) {
+                        return value ? Ext.util.Format.date(value, 'd.m.Y H:i') : '';
+                    },
                     editor: {
-                        disabled: false,
+                        disabled: true,
                     }
                 },
                 contacted: {
@@ -127,6 +152,34 @@ Ext.define('Shopware.apps.FvSeminarWaitingList.view.list.List', {
                 }
             }
         };
+    },
+
+    createActionColumnItems: function () {
+        let me = this,
+            items = me.callParent(arguments);
+
+        items.push({
+            iconCls: 'sprite-inbox',
+            tooltip: '{s name="FvSeminarWaitingListListOpenArticle"}Artikel öffnen{/s}',
+            getClass: function (value, meta, record) {
+                return record.get('articleId') ? 'sprite-inbox' : 'x-hidden';
+            },
+            handler: function (view, rowIndex, colIndex, item, opts, record) {
+                if (!record.get('articleId')) {
+                    return;
+                }
+
+                Shopware.app.Application.addSubApplication({
+                    name: 'Shopware.apps.Article',
+                    action: 'detail',
+                    params: {
+                        articleId: record.get('articleId')
+                    }
+                });
+            }
+        });
+
+        return items;
     },
 
     createPlugins: function () {

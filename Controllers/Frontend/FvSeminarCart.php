@@ -421,6 +421,7 @@ class Shopware_Controllers_Frontend_FvSeminarCart extends Enlight_Controller_Act
                 'birthplace' => $this->registerSessionProvider->getValue('birthplace'),
                 'seminar' => $seminar,
                 'seminarDescription' => $seminarDescription,
+                'snapshot' => $this->buildSeminarSnapshot($seminar, $organizer, $seminarDescription),
                 'contacted' => false
             ];
 
@@ -442,6 +443,39 @@ class Shopware_Controllers_Frontend_FvSeminarCart extends Enlight_Controller_Act
 
         $this->Response()->setHeader('Content-type', 'application/json', true);
         $this->Response()->setBody(json_encode($response));
+    }
+
+    /**
+     * Monitoring-Snapshot: alle fuer den Wartelisten-Eintrag relevanten Veranstaltungsdaten
+     * zum Anmeldezeitpunkt als JSON (Seminar-Nr., Produkt, Termin, Plaetze, Veranstalter etc.).
+     */
+    private function buildSeminarSnapshot($seminar, $organizer, string $seminarDescription): array
+    {
+        $articleName = null;
+        try {
+            $articleDetail = Shopware()->Models()
+                ->getRepository(Shopware\Models\Article\Detail::class)
+                ->findOneBy(['number' => $seminar->getArticleNumber()]);
+            if ($articleDetail !== null) {
+                $articleName = $articleDetail->getArticle()->getName();
+            }
+        } catch (\Exception $e) {
+        }
+
+        return [
+            'seminarId' => $seminar->getId(),
+            'olSeminarNr' => $seminar->getOlSeminarNr(),
+            'articleNumber' => $seminar->getArticleNumber(),
+            'articleName' => $articleName,
+            'startDate' => $seminar->getStartDate() ? $seminar->getStartDate()->format('Y-m-d H:i:s') : null,
+            'durationDays' => $seminar->getDurationDays(),
+            'participantsNumber' => $seminar->getParticipantsNumber(),
+            'organizerNr' => $seminar->getOlOrganizerAddressNr(),
+            'organizerName' => $organizer->getName(),
+            'registrationEnd' => $seminar->getRegistrationEnd() ? $seminar->getRegistrationEnd()->format('Y-m-d H:i:s') : null,
+            'seminarDescription' => $seminarDescription,
+            'savedAt' => (new DateTime())->format('Y-m-d H:i:s'),
+        ];
     }
 
     private function saveRegisterFormValues(): void

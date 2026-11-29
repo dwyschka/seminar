@@ -94,6 +94,14 @@ class SetUp
             $this->updateTo006();
         }
 
+        if (version_compare($updateContext->getCurrentVersion(), '0.0.11', '<')) {
+            $this->updateTo0011();
+        }
+
+        if (version_compare($updateContext->getCurrentVersion(), '0.0.12', '<')) {
+            $this->updateTo0012();
+        }
+
         return array(
             'success'           => true,
             'invalidateCache'   => array('config')
@@ -232,6 +240,38 @@ class SetUp
         $tool = new SchemaTool($this->models);
         $classes = [
             $this->models->getClassMetadata(Contact::class),
+        ];
+
+        try {
+            $tool->updateSchema($classes, true);
+        } catch (\Exception $e) {
+            return false;
+        }
+
+        return true;
+    }
+
+    private function updateTo0011(): bool
+    {
+        $tool = new SchemaTool($this->models);
+        $classes = [
+            $this->models->getClassMetadata(WaitingList::class),
+        ];
+
+        try {
+            $tool->updateSchema($classes, true);
+        } catch (\Exception $e) {
+            return false;
+        }
+
+        return true;
+    }
+
+    private function updateTo0012(): bool
+    {
+        $tool = new SchemaTool($this->models);
+        $classes = [
+            $this->models->getClassMetadata(WaitingList::class),
         ];
 
         try {

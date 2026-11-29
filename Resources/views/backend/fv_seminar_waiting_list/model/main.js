@@ -12,7 +12,13 @@ Ext.define('Shopware.apps.FvSeminarWaitingList.model.Main', {
     fields: [
         { name: 'id', type: 'int', useNull: true },
         { name: 'seminarId', type: 'int', useNull: true },
+        { name: 'articleId', type: 'int', useNull: true, persist: false },
+        { name: 'articleNumber', type: 'string', useNull: true, persist: false },
         { name: 'seminarName', type: 'string', useNull: true },
+        { name: 'seminarVariant', type: 'string', useNull: true, persist: false },
+        { name: 'seminarStartDate', type: 'date', useNull: true, persist: false },
+        { name: 'seminarDuration', type: 'int', useNull: true, persist: false },
+        { name: 'customerName', type: 'string', useNull: true, persist: false },
         { name: 'shopId', type: 'int', useNull: false, defaultValue: 1 },
         { name: 'salutation', type: 'string', useNull: true },
         { name: 'firstName', type: 'string', useNull: true },
@@ -23,6 +29,7 @@ Ext.define('Shopware.apps.FvSeminarWaitingList.model.Main', {
         { name: 'birthday', type: 'date', useNull: true },
         { name: 'seminarDescription', type: 'string', useNull: true },
         { name: 'contacted', type: 'boolean' },
+        { name: 'createdAt', type: 'date', useNull: true, persist: false },
     ]
 });
 
