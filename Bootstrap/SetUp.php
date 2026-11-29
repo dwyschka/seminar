@@ -16,6 +16,7 @@ use FvSeminar\Models\Seminar\SeminarAddressTranslation;
 use FvSeminar\Models\Seminar\SeminarContact;
 use FvSeminar\Models\Seminar\SeminarTranslation;
 use FvSeminar\Models\Seminar\Stock;
+use FvSeminar\Models\Document\Document;
 use FvSeminar\Models\WaitingList\WaitingList;
 use FvSeminar\Setup\ConstantsProvider;
 use FvSeminar\FvSeminar;
@@ -62,6 +63,7 @@ class SetUp
         $this->createSchema();
         $this->createAttributes();
         $this->createTemplateMailSeminarParticipation();
+        $this->createTemplateMailCustomerDocument();
 
         return [
             'success'           => true,
@@ -80,6 +82,7 @@ class SetUp
     public function update(UpdateContext $updateContext): array
     {
         $this->createTemplateMailSeminarParticipation();
+        $this->createTemplateMailCustomerDocument();
 
         if (!$this->databaseSchemaExists()) {
 
@@ -100,6 +103,10 @@ class SetUp
 
         if (version_compare($updateContext->getCurrentVersion(), '0.0.12', '<')) {
             $this->updateTo0012();
+        }
+
+        if (version_compare($updateContext->getCurrentVersion(), '0.0.13', '<')) {
+            $this->updateTo0013();
         }
 
         return array(
@@ -184,6 +191,7 @@ class SetUp
             $this->models->getClassMetadata(SeminarContact::class),
             $this->models->getClassMetadata(SeminarTranslation::class),
             $this->models->getClassMetadata(Stock::class),
+            $this->models->getClassMetadata(Document::class),
             $this->models->getClassMetadata(WaitingList::class),
         ];
 
@@ -210,6 +218,7 @@ class SetUp
             $this->models->getClassMetadata(SeminarContact::class),
             $this->models->getClassMetadata(SeminarTranslation::class),
             $this->models->getClassMetadata(Stock::class),
+            $this->models->getClassMetadata(Document::class),
             $this->models->getClassMetadata(WaitingList::class),
         ];
 
@@ -283,6 +292,22 @@ class SetUp
         return true;
     }
 
+    private function updateTo0013(): bool
+    {
+        $tool = new SchemaTool($this->models);
+        $classes = [
+            $this->models->getClassMetadata(Document::class),
+        ];
+
+        try {
+            $tool->updateSchema($classes, true);
+        } catch (\Exception $e) {
+            return false;
+        }
+
+        return true;
+    }
+
     private function createTemplateMailSeminarParticipation(): void
     {
         $mail = $this->models->getRepository('Shopware\Models\Mail\Mail')->findOneBy(array(
@@ -325,6 +350,54 @@ class SetUp
                 ->setFromMail('{config name=mail}')
                 ->setFromName('{config name=shopName}')
                 ->setSubject('{config name=shopName}: Teilnahmebestätigung Seminar {$seminarTitle}')
+                ->setContext(array())
+                ->setContentHtml($html)
+                ->setContent($plain)
+                ->setIsHtml(true)
+                ->setMailtype(Mail::MAILTYPE_SYSTEM);
+
+            $this->models->persist($mail);
+            $this->models->flush();
+        }
+    }
+
+    /**
+     * Mail-Template fuer die Benachrichtigung ueber neue Kunden-Dokumente
+     * (der PDF-Anhang wird vom Versand-Job ergaenzt).
+     */
+    private function createTemplateMailCustomerDocument(): void
+    {
+        $mail = $this->models->getRepository('Shopware\Models\Mail\Mail')->findOneBy(array(
+            'name' => ConstantsProvider::DOCUMENT_MAIL_TEMPLATE
+        ));
+
+        if (is_null($mail)) {
+            $text = 'Sehr geehrte';
+            $text .= '{if $customerSalutation === "mr"}r Herr{elseif $customerSalutation === "ms"} Frau{/if}';
+            $text .= '{if $customerSalutation === "mr" || $customerSalutation === "ms"}';
+            $text .= ' {$customerLastname}{/if},' . "\n\n";
+
+            $text .= 'Ein neues Dokument wurde fuer Ihren Kunden-Account generiert.' . "\n";
+            $text .= 'Kundennummer: {$customerNumber}' . "\n";
+            $text .= '{if $documentType}Dokumenttyp: {$documentType}{/if}';
+            $text .= '{if $seminarNr} (Seminar-Nr. {$seminarNr}){/if}' . "\n";
+            $text .= 'Datei: {$fileName}' . "\n\n";
+
+            $text .= 'Das Dokument ist als Anhang dieser E-Mail beigefügt';
+            $text .= ' und steht Ihnen zusätzlich in Ihrem Kundenbereich';
+            $text .= ' (Downloads) bereit.' . "\n\n";
+
+            $text .= 'Mit freundlichen Grüßen' . "\n";
+            $text .= 'Ihr {config name=shopName} Team';
+
+            $html = '<div style="font-family:arial; font-size:12px;">{include file="string:{config name=emailheaderhtml}"}<br/><br/><p>' . nl2br($text) . '</p>{include file="string:{config name=emailfooterhtml}"}</div>';
+            $plain = '{include file="string:{config name=emailheaderplain}"}' . "\n\n" . $text . "\n" . '{include file="string:{config name=emailfooterplain}"}';
+
+            $mail = new Mail();
+            $mail->setName(ConstantsProvider::DOCUMENT_MAIL_TEMPLATE)
+                ->setFromMail('{config name=mail}')
+                ->setFromName('{config name=shopName}')
+                ->setSubject('{config name=shopName}: Neues Dokument für Sie')
                 ->setContext(array())
                 ->setContentHtml($html)
                 ->setContent($plain)
@@ -388,6 +461,11 @@ class SetUp
             return false;
         }
         if (!is_dir($stockImportLogDir) && !mkdir($stockImportLogDir, 0777)) {
+            return false;
+        }
+
+        $documentLogDir = $this->logDir . '/' . ConstantsProvider::DOCUMENT_LOG_DIR;
+        if (!is_dir($documentLogDir) && !mkdir($documentLogDir, 0777)) {
             return false;
         }
 

@@ -3,7 +3,7 @@
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/5.4/engine/Shopware/Components/Plugin/schema/plugin.xsd">
     <label lang="de">Seminare</label>
     <label lang="en">Seminars</label>
-    <version>0.0.12</version>
+    <version>0.0.13</version>
     <copyright>(c) by 1st Vision GmbH</copyright>
     <license>proprietary</license>
     <link>http://www.1st-vision.de</link>
@@ -16,6 +16,11 @@
             </ul>
             ]]>
     </description>
+
+    <changelog version="0.0.13">
+        <changes lang="de">Dokumente: Tabelle fv_seminar_document (inkl. Mail-Status pending/sent/failed/blocked), Indizierungs-Job (fvseminar:documents:index) und Mail-Versand (fvseminar:documents:send) mit PDF-Anhang hinzugefügt, Mail-Template fvSeminarCustomerDocument</changes>
+        <changes lang="en">Documents: added fv_seminar_document table (incl. mail status pending/sent/failed/blocked), indexing job (fvseminar:documents:index) and mail dispatch (fvseminar:documents:send) with PDF attachment, mail template fvSeminarCustomerDocument</changes>
+    </changelog>
 
     <changelog version="0.0.12">
         <changes lang="de">Warteliste: Feld "snapshot" als JSON-Monitoring-Datensatz der Veranstaltung hinzugefügt</changes>

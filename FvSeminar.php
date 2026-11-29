@@ -53,7 +53,7 @@ class FvSeminar extends Plugin
 
     private function getSetup(): SetUp
     {
-        return new Setup(
+        return new SetUp(
             $this,
             $this->container->get('shopware_attribute.crud_service'),
             $this->container->get('models'),

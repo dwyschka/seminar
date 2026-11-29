@@ -31,6 +31,7 @@ class ConstantsProvider
     public const SEMINAR_CONTACT_IMPORT_LOG_DIR = self::PLUGIN_LOG_DIR . '/ImportSeminarContact';
     public const SEMINAR_TRANSLATION_IMPORT_LOG_DIR = self::PLUGIN_LOG_DIR . '/ImportSeminarTranslation';
     public const STOCK_IMPORT_LOG_DIR = self::PLUGIN_LOG_DIR . '/ImportStock';
+    public const DOCUMENT_LOG_DIR = self::PLUGIN_LOG_DIR . '/Documents';
 
     //Import types
     public const ADDRESS_IMPORT_TYPE = 'AddressImport';
@@ -69,4 +70,6 @@ class ConstantsProvider
     public const CART_REQUEST_IDENT_KEY = 'fvSeminarProduct';
 
     public const SEMINAR_PARTICIPATION_MAIL_TEMPLATE = 'fvSeminarParticipation';
+
+    public const DOCUMENT_MAIL_TEMPLATE = 'fvSeminarCustomerDocument';
 }

@@ -54,5 +54,18 @@
         <service id="FvSeminar\Services\WaitingList\WaitingListService" public="true">
             <argument type="service" id="models"/>
         </service>
+
+        <service id="FvSeminar\Services\Document\DocumentIndexService" public="true">
+            <argument type="service" id="models"/>
+            <argument type="service" id="FvSeminar\Util\PluginDataService"/>
+            <argument type="service" id="pluginlogger"/>
+        </service>
+
+        <service id="FvSeminar\Services\Document\DocumentMailService" public="true">
+            <argument type="service" id="models"/>
+            <argument type="service" id="dbal_connection"/>
+            <argument type="service" id="templatemail"/>
+            <argument type="service" id="pluginlogger"/>
+        </service>
     </services>
 </container>
